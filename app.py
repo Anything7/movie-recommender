@@ -1,15 +1,15 @@
-import pickle
-import time
-from concurrent.futures import ThreadPoolExecutor
+import pickle                    #Loads saved movie data and similarity scores.
+import time                       #Adds waiting time when an API request fails.
+from concurrent.futures import ThreadPoolExecutor            #Runs multiple tasks concurrently.
 
-import requests
-import streamlit as st
+import requests                            #Sends HTTP requests to TMDB API.
+import streamlit as st                      #Creates the web application.
 
-API_KEY = "8eb8afb96cff6762b955b91be75c7b19"
+API_KEY = "api key"
 
 
 @st.cache_resource
-def get_poster_cache():
+def get_poster_cache():                    #Cache poster information
     return {}
 
 
@@ -25,13 +25,13 @@ def fetch_poster(movie_id):
             response = requests.get(url, timeout=15)
             if response.status_code == 200:
                 poster_path = response.json().get("poster_path")
-                full_path = ("https://image.tmdb.org/t/p/w500" + poster_path) if poster_path else ""
-                cache[movie_id] = full_path  # remember it
+                full_path = ("https://image.tmdb.org/t/p/w500" + poster_path) if poster_path else ""             #Creates the complete image UR
+                cache[movie_id] = full_path                      #Exception handling
                 return full_path or None
-            time.sleep(1 + attempt)  # server busy, wait and retry
+            time.sleep(1 + attempt)  
         except Exception:
-            time.sleep(1 + attempt)  # network problem, wait and retry
-    return None  # failed 4 times (not remembered, so it retries next time)
+            time.sleep(1 + attempt)                              #Exception handling
+    return None  
 
 
 def recommend(movie):
