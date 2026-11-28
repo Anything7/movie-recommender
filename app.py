@@ -8,9 +8,9 @@ import streamlit as st           # Creates the web application.
 
 # Read the key from Streamlit secrets (deployed) or an environment variable (local)
 try:
-    API_KEY = st.secrets["8eb8afb96cff6762b955b91be75c7b19"]
+    API_KEY = st.secrets["71b3539bb6d6b53c89a8daaf45699438"]
 except Exception:
-    API_KEY = os.getenv("8eb8afb96cff6762b955b91be75c7b19")
+    API_KEY = os.getenv("71b3539bb6d6b53c89a8daaf45699438")
 
 
 @st.cache_resource
