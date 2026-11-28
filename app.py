@@ -1,17 +1,20 @@
-import pickle                    #Loads saved movie data and similarity scores.
-import time                       #Adds waiting time when an API request fails.
-from concurrent.futures import ThreadPoolExecutor            #Runs multiple tasks concurrently.
+import os
+import pickle                    # Loads saved movie data and similarity scores.
+import time                      # Adds waiting time when an API request fails.
+from concurrent.futures import ThreadPoolExecutor   # Runs multiple tasks concurrently.
 
-import requests                            #Sends HTTP requests to TMDB API.
-import streamlit as st                      #Creates the web application.
+import requests                  # Sends HTTP requests to TMDB API.
+import streamlit as st           # Creates the web application.
 
+# Read the key from Streamlit secrets (deployed) or an environment variable (local)
 try:
-API_KEY = "8eb8afb96cff6762b955b91be75c7b19"
+    API_KEY = st.secrets["8eb8afb96cff6762b955b91be75c7b19"]
 except Exception:
     API_KEY = os.getenv("8eb8afb96cff6762b955b91be75c7b19")
 
+
 @st.cache_resource
-def get_poster_cache():                    #Cache poster information
+def get_poster_cache():          # Cache poster information
     return {}
 
 
@@ -27,13 +30,13 @@ def fetch_poster(movie_id):
             response = requests.get(url, timeout=15)
             if response.status_code == 200:
                 poster_path = response.json().get("poster_path")
-                full_path = ("https://image.tmdb.org/t/p/w500" + poster_path) if poster_path else ""             #Creates the complete image UR
-                cache[movie_id] = full_path                      #Exception handling
+                full_path = ("https://image.tmdb.org/t/p/w500" + poster_path) if poster_path else ""
+                cache[movie_id] = full_path
                 return full_path or None
-            time.sleep(1 + attempt)  
+            time.sleep(1 + attempt)
         except Exception:
-            time.sleep(1 + attempt)                              #Exception handling
-    return None  
+            time.sleep(1 + attempt)
+    return None
 
 
 def recommend(movie):
