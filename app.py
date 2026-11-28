@@ -5,8 +5,10 @@ from concurrent.futures import ThreadPoolExecutor            #Runs multiple task
 import requests                            #Sends HTTP requests to TMDB API.
 import streamlit as st                      #Creates the web application.
 
+try:
 API_KEY = "8eb8afb96cff6762b955b91be75c7b19"
-
+except Exception:
+    API_KEY = os.getenv("8eb8afb96cff6762b955b91be75c7b19")
 
 @st.cache_resource
 def get_poster_cache():                    #Cache poster information
@@ -19,7 +21,7 @@ def fetch_poster(movie_id):
     if movie_id in cache:
         return cache[movie_id] or None
 
-    url = f"https://api.themoviedb.org/3/movie/{movie_id}?api_key={8eb8afb96cff6762b955b91be75c7b19}&language=en-US"
+    url = f"https://api.themoviedb.org/3/movie/{movie_id}?api_key={API_KEY}&language=en-US"
     for attempt in range(4):  # try up to 4 times
         try:
             response = requests.get(url, timeout=15)
